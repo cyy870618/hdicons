@@ -37,6 +37,7 @@
     "name": "NodePulse"
   },
   "upload/66e9df9a1477579abef168831b1685e3.jpg": {
-    "category": "Docker"
+    "category": "Docker",
+    "name": "nvr"
   }
 }
