@@ -16,6 +16,7 @@ class ThumbnailService:
         return {
             'icons': icons_dir,
             'thumbnails': os.path.join(icons_dir, 'thumbnails'),
+            'imported': os.path.join(icons_dir, 'imported'),
             'hd_icons': os.path.join(icons_dir, 'HD-Icons'),
             'upload': os.path.join(icons_dir, 'upload')
         }
@@ -42,7 +43,9 @@ class ThumbnailService:
         if category == 'upload':
             source_dir = dirs['upload']
         else:
-            source_dir = os.path.join(dirs['hd_icons'], category)
+            source_dir = os.path.join(dirs['imported'], category)
+            if not os.path.isdir(source_dir):
+                source_dir = os.path.join(dirs['hd_icons'], category)
         
         thumbnail_dir = os.path.join(dirs['thumbnails'], category)
         
@@ -76,12 +79,21 @@ class ThumbnailService:
     
     def generate_all(self, progress_callback=None):
         """生成所有缩略图"""
-        categories = ['border-radius', 'circle', 'upload']  # SVG 不需要缩略图
+        dirs = self._get_dirs()
+        categories = []
+        for base in (dirs['imported'], dirs['hd_icons']):
+            if not os.path.isdir(base):
+                continue
+            for name in sorted(os.listdir(base)):
+                if name != 'svg' and os.path.isdir(os.path.join(base, name)) and name not in categories:
+                    categories.append(name)
+        if os.path.isdir(dirs['upload']) and 'upload' not in categories:
+            categories.append('upload')
         results = {}
-        
+
         for category in categories:
             results[category] = self.generate_for_category(category, progress_callback)
-        
+
         return results
     
     def retry_failed(self):
