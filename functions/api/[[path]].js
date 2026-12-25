@@ -89,7 +89,7 @@ async function ghGetFile(env, path) {
   const d = await r.json();
   const bin = atob((d.content || '').replace(/\n/g, ''));
   const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-  return { sha: d.sha, text: dec.decode(bytes) };
+  return { sha: d.sha, text: dec.decode(bytes).replace(/^\uFEFF/, '') };
 }
 
 async function ghPutFile(env, path, bytes, message) {
