@@ -18,6 +18,12 @@ def get_thumbnail_service():
 def get_git_service():
     return GitService()
 
+@icon_bp.route('/categories', methods=['GET'])
+def get_categories():
+    """获取图标分类列表（按实际目录动态统计）"""
+    items = get_icon_service().get_categories()
+    return paginated_response(items, len(items), 1, len(items))
+
 @icon_bp.route('/icons', methods=['GET'])
 def get_icons():
     """获取图标列表"""
