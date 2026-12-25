@@ -1,3 +1,11 @@
 {
-  "categories": []
+  "categories": [
+    {"name": "border-radius", "label": "圆角图标", "builtin": true, "count": 1083},
+    {"name": "Docker", "label": "Docker", "builtin": true, "count": 102},
+    {"name": "AI", "label": "AI", "builtin": true, "count": 64},
+    {"name": "云服务", "label": "云服务", "builtin": true, "count": 61},
+    {"name": "PT", "label": "PT", "builtin": true, "count": 46},
+    {"name": "NAS", "label": "NAS", "builtin": true, "count": 35},
+    {"name": "upload", "label": "我的上传", "builtin": true, "count": 28}
+  ]
 }
