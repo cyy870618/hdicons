@@ -2,6 +2,14 @@
 
 > 高清图标管理系统 - 基于 React + Flask 的现代化重构版本
 
+## 预览
+
+![首页](docs/preview/preview-home.png)
+
+![深色模式](docs/preview/preview-dark.png)
+
+![分类总览](docs/preview/preview-categories.png)
+
 ## 功能特性
 
 ### 原有功能 (完整保留)
@@ -52,7 +60,7 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/your-repo/hd-icons-refactor.git
+git clone https://github.com/cyy870618/HD-Icons.git
 cd hd-icons-refactor
 
 # 构建并启动
